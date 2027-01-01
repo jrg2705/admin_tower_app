@@ -7,25 +7,17 @@ from rest_framework.response import Response
 
 from accounts.permissions import IsAdminOrReadOnly, IsOwnerOrSupervisor
 from billing.models import Lease, LeaseDocument
-from .models import Estate, Apartment
-from .serializers import EstateSerializer, ApartmentSerializer, RentApartmentSerializer
+from .models import Estate, Apartment, Document
+from .serializers import EstateSerializer, ApartmentSerializer, RentApartmentSerializer, DocumentSerializer
 
 
 class EstateViewSet(viewsets.ModelViewSet):
-    """
-    API endpoint that allows estates to be viewed or edited.
-    Only Admins can edit.
-    """
     queryset = Estate.objects.all().prefetch_related('apartments', 'supervisor')
     serializer_class = EstateSerializer
     permission_classes = [permissions.IsAuthenticated, IsAdminOrReadOnly]
 
 
 class ApartmentViewSet(viewsets.ModelViewSet):
-    """
-    API endpoint that allows apartments to be viewed or edited.
-    Only the owner or a supervisor/admin can edit.
-    """
     queryset = Apartment.objects.all().select_related('estate', 'owner', 'resident')
     serializer_class = ApartmentSerializer
     permission_classes = [permissions.IsAuthenticated, IsOwnerOrSupervisor]
@@ -33,9 +25,6 @@ class ApartmentViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=['post'], url_path='rent-out', serializer_class=RentApartmentSerializer)
     @transaction.atomic
     def rent_out(self, request, pk=None):
-        """
-        Marks an apartment as rented, creating a new tenant user and a lease.
-        """
         apartment = self.get_object()
         if hasattr(apartment, 'lease') and apartment.lease.is_active:
             return Response({'error': 'This apartment is already rented.'}, status=status.HTTP_400_BAD_REQUEST)
@@ -44,7 +33,6 @@ class ApartmentViewSet(viewsets.ModelViewSet):
         serializer.is_valid(raise_exception=True)
         data = serializer.validated_data
 
-        # 1. Create Tenant User
         User = get_user_model()
         password = get_random_string(12)
         tenant = User.objects.create_user(
@@ -55,12 +43,11 @@ class ApartmentViewSet(viewsets.ModelViewSet):
             password=password,
             phone=data['tenant_phone'],
             role=User.Role.TENANT,
-            estate=apartment.estate
+            estate=apartment.estate,
+            must_change_password=True
         )
-        # In a real app, you'd email this password to the user.
         print(f"Generated password for {tenant.email}: {password}")
 
-        # 2. Create Lease
         lease = Lease.objects.create(
             apartment=apartment,
             tenant=tenant,
@@ -70,11 +57,9 @@ class ApartmentViewSet(viewsets.ModelViewSet):
             end_date=data['end_date'],
         )
 
-        # 3. Create Lease Document if provided
         if 'contract_pdf' in data:
             LeaseDocument.objects.create(lease=lease, document=data['contract_pdf'])
 
-        # 4. Update Apartment Resident
         apartment.resident = tenant
         apartment.save()
 
@@ -82,3 +67,18 @@ class ApartmentViewSet(viewsets.ModelViewSet):
             {'status': 'Apartment rented successfully', 'tenant_id': tenant.id, 'lease_id': lease.id},
             status=status.HTTP_201_CREATED
         )
+
+
+class DocumentViewSet(viewsets.ModelViewSet):
+    queryset = Document.objects.all()
+    serializer_class = DocumentSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def perform_create(self, serializer):
+        serializer.save(uploaded_by=self.request.user)
+
+    def get_queryset(self):
+        user = self.request.user
+        if user.estate:
+            return Document.objects.filter(estate=user.estate)
+        return Document.objects.all()
