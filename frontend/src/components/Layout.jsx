@@ -60,8 +60,10 @@ export default function Layout() {
           <NavLink to="/estates" style={link}>Propiedades</NavLink>
           <NavLink to="/users" style={link}>Usuarios</NavLink>
           <NavLink to="/documents" style={link}>Documentos</NavLink>
+          <NavLink to="/reports" style={link}>Reportes</NavLink>
           <NavLink to="/maintenance" style={link}>Mantenimiento</NavLink>
           <NavLink to="/finance" style={link}>Finanzas</NavLink>
+          <NavLink to="/bookings" style={link}>Reservaciones</NavLink>
         </nav>
 
         <button onClick={toggleTheme} style={{ marginBottom: 8, padding: '10px', border: `1px solid ${border}`, borderRadius: 8, background: btnBg, color: btnText }}>
