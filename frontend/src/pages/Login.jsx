@@ -22,62 +22,33 @@ export default function Login() {
   }
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      background: 'linear-gradient(135deg, #0f3d2e 0%, #1a5c45 100%)',
-    }}>
-      <form onSubmit={handleSubmit} style={{
-        background: '#fff',
-        padding: 40,
-        borderRadius: 16,
-        width: 400,
-        boxShadow: '0 10px 40px rgba(0,0,0,0.15)',
-      }}>
-        <h1 style={{ marginBottom: 8, color: '#0f3d2e', fontSize: 28 }}>Admin Tower</h1>
-        <p style={{ color: '#64748b', marginBottom: 24 }}>Panel Administrativo</p>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-900 to-emerald-700 dark:from-gray-900 dark:to-gray-800">
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white dark:bg-gray-800 p-10 rounded-2xl w-full max-w-md shadow-2xl"
+      >
+        <h1 className="text-3xl font-bold text-emerald-900 dark:text-emerald-400 mb-1">Admin Tower</h1>
+        <p className="text-gray-500 dark:text-gray-400 mb-6">Panel Administrativo</p>
 
-        {error && <p style={{ color: '#dc2626', marginBottom: 12, fontSize: 14 }}>{error}</p>}
+        {error && <p className="text-red-600 text-sm mb-3">{error}</p>}
 
         <input
           placeholder="Usuario"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
-          style={{
-            width: '100%',
-            padding: '14px 16px',
-            marginBottom: 12,
-            borderRadius: 10,
-            border: '1px solid #e2e8f0',
-            fontSize: 15,
-          }}
+          className="w-full px-4 py-3 mb-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-emerald-600"
         />
         <input
           type="password"
           placeholder="Contraseña"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          style={{
-            width: '100%',
-            padding: '14px 16px',
-            marginBottom: 20,
-            borderRadius: 10,
-            border: '1px solid #e2e8f0',
-            fontSize: 15,
-          }}
+          className="w-full px-4 py-3 mb-5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-emerald-600"
         />
-        <button type="submit" style={{
-          width: '100%',
-          padding: '14px',
-          background: '#0f3d2e',
-          color: '#fff',
-          border: 'none',
-          borderRadius: 10,
-          fontSize: 16,
-          fontWeight: 600,
-        }}>
+        <button
+          type="submit"
+          className="w-full py-3 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold rounded-lg transition"
+        >
           Ingresar
         </button>
       </form>
