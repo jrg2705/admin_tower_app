@@ -10,29 +10,57 @@ export default function Layout() {
   }
 
   const linkStyle = ({ isActive }) => ({
-    display: 'block',
-    padding: '10px 16px',
-    borderRadius: 8,
+    display: 'flex',
+    alignItems: 'center',
+    gap: 10,
+    padding: '12px 16px',
+    borderRadius: 10,
     marginBottom: 4,
-    background: isActive ? '#1b6b3a' : 'transparent',
-    color: isActive ? '#fff' : '#333',
+    fontWeight: 500,
+    fontSize: 15,
+    background: isActive ? '#0f3d2e' : 'transparent',
+    color: isActive ? '#fff' : '#334155',
+    transition: 'all 0.15s',
   })
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh' }}>
-      <aside style={{ width: 240, background: '#fff', padding: 16, borderRight: '1px solid #eee' }}>
-        <h3 style={{ color: '#1b6b3a', marginBottom: 20 }}>Admin Tower</h3>
-        <nav>
+      <aside style={{
+        width: 260,
+        background: '#ffffff',
+        padding: '24px 16px',
+        borderRight: '1px solid #e2e8f0',
+        display: 'flex',
+        flexDirection: 'column',
+      }}>
+        <div style={{ marginBottom: 32, paddingLeft: 8 }}>
+          <h2 style={{ color: '#0f3d2e', fontSize: 22, fontWeight: 700 }}>Admin Tower</h2>
+          <p style={{ color: '#64748b', fontSize: 13, marginTop: 2 }}>Panel Administrativo</p>
+        </div>
+
+        <nav style={{ flex: 1 }}>
           <NavLink to="/" end style={linkStyle}>Dashboard</NavLink>
           <NavLink to="/estates" style={linkStyle}>Propiedades</NavLink>
           <NavLink to="/documents" style={linkStyle}>Documentos</NavLink>
           <NavLink to="/maintenance" style={linkStyle}>Mantenimiento</NavLink>
         </nav>
-        <button onClick={logout} style={{ marginTop: 24, width: '100%', padding: 10, border: '1px solid #ddd', borderRadius: 8, background: '#fff' }}>
+
+        <button
+          onClick={logout}
+          style={{
+            padding: '12px',
+            border: '1px solid #e2e8f0',
+            borderRadius: 10,
+            background: '#fff',
+            color: '#475569',
+            fontWeight: 500,
+          }}
+        >
           Cerrar sesión
         </button>
       </aside>
-      <main style={{ flex: 1, padding: 24 }}>
+
+      <main style={{ flex: 1, padding: '32px 40px', background: '#f4f6f9' }}>
         <Outlet />
       </main>
     </div>
