@@ -6,6 +6,7 @@ export default function Users() {
   const [loading, setLoading] = useState(true)
   const [form, setForm] = useState({ username: '', email: '', first_name: '', last_name: '', role: 'RESIDENT', password: '' })
   const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
 
   const load = () => {
     api.get('/users/')
@@ -21,12 +22,16 @@ export default function Users() {
   const create = async (e) => {
     e.preventDefault()
     setSaving(true)
+    setError('')
     try {
       await api.post('/users/', { ...form, must_change_password: true })
       setForm({ username: '', email: '', first_name: '', last_name: '', role: 'RESIDENT', password: '' })
       load()
-    } catch {
-      alert('Error al crear usuario')
+    } catch (err) {
+      const detail = err.response?.data
+      const msg = detail?.detail || detail?.username?.[0] || detail?.password?.[0] || JSON.stringify(detail) || 'Error desconocido'
+      setError(msg)
+      console.error('Error creando usuario:', detail)
     } finally {
       setSaving(false)
     }
@@ -51,6 +56,7 @@ export default function Users() {
 
       <form onSubmit={create} style={{ background: '#1e293b', padding: 20, borderRadius: 12, marginBottom: 24 }}>
         <h3 style={{ marginBottom: 12 }}>Nuevo usuario</h3>
+        {error && <p style={{ color: '#fca5a5', marginBottom: 12 }}>{error}</p>}
         <input name="username" placeholder="Usuario" value={form.username} onChange={onChange} required style={inputStyle} />
         <input name="email" placeholder="Email" value={form.email} onChange={onChange} style={inputStyle} />
         <input name="first_name" placeholder="Nombre" value={form.first_name} onChange={onChange} style={inputStyle} />
