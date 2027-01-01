@@ -1,13 +1,9 @@
 from rest_framework import serializers
-from .models import Estate, Apartment
+from .models import Estate, Apartment, Document
 from accounts.serializers import UserProfileSerializer
 
 
 class RentApartmentSerializer(serializers.Serializer):
-    """
-    Serializer for the 'rent_out' action. Validates input for creating
-    a new tenant and lease.
-    """
     tenant_email = serializers.EmailField()
     tenant_first_name = serializers.CharField(max_length=150)
     tenant_last_name = serializers.CharField(max_length=150)
@@ -28,10 +24,6 @@ class RentApartmentSerializer(serializers.Serializer):
 
 
 class ApartmentSerializer(serializers.ModelSerializer):
-    """
-    Serializer para el modelo Apartment.
-    """
-    # Usamos un serializer de solo lectura para mostrar info del propietario y residente
     owner = UserProfileSerializer(read_only=True)
     resident = UserProfileSerializer(read_only=True)
 
@@ -40,9 +32,6 @@ class ApartmentSerializer(serializers.ModelSerializer):
         fields = ['id', 'number', 'estate', 'owner', 'resident']
 
 class EstateSerializer(serializers.ModelSerializer):
-    """
-    Serializer para el modelo Estate, incluye sus apartamentos.
-    """
     apartments = ApartmentSerializer(many=True, read_only=True)
     supervisor = UserProfileSerializer(read_only=True)
 
@@ -56,3 +45,10 @@ class EstateSerializer(serializers.ModelSerializer):
             'rules_pdf',
             'apartments'
         ]
+
+
+class DocumentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Document
+        fields = ['id', 'estate', 'title', 'file', 'uploaded_at', 'uploaded_by']
+        read_only_fields = ['uploaded_at', 'uploaded_by']
