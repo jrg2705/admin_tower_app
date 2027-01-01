@@ -22,24 +22,62 @@ export default function Login() {
   }
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', alignItems: 'center', justifyContent: 'center' }}>
-      <form onSubmit={handleSubmit} style={{ background: '#fff', padding: 32, borderRadius: 12, width: 360, boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
-        <h2 style={{ marginBottom: 20, color: '#1b6b3a' }}>Admin Tower</h2>
-        {error && <p style={{ color: 'crimson', marginBottom: 12 }}>{error}</p>}
+    <div style={{
+      minHeight: '100vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      background: 'linear-gradient(135deg, #0f3d2e 0%, #1a5c45 100%)',
+    }}>
+      <form onSubmit={handleSubmit} style={{
+        background: '#fff',
+        padding: 40,
+        borderRadius: 16,
+        width: 400,
+        boxShadow: '0 10px 40px rgba(0,0,0,0.15)',
+      }}>
+        <h1 style={{ marginBottom: 8, color: '#0f3d2e', fontSize: 28 }}>Admin Tower</h1>
+        <p style={{ color: '#64748b', marginBottom: 24 }}>Panel Administrativo</p>
+
+        {error && <p style={{ color: '#dc2626', marginBottom: 12, fontSize: 14 }}>{error}</p>}
+
         <input
           placeholder="Usuario"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
-          style={{ width: '100%', padding: 12, marginBottom: 12, borderRadius: 8, border: '1px solid #ddd' }}
+          style={{
+            width: '100%',
+            padding: '14px 16px',
+            marginBottom: 12,
+            borderRadius: 10,
+            border: '1px solid #e2e8f0',
+            fontSize: 15,
+          }}
         />
         <input
           type="password"
           placeholder="Contraseña"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          style={{ width: '100%', padding: 12, marginBottom: 16, borderRadius: 8, border: '1px solid #ddd' }}
+          style={{
+            width: '100%',
+            padding: '14px 16px',
+            marginBottom: 20,
+            borderRadius: 10,
+            border: '1px solid #e2e8f0',
+            fontSize: 15,
+          }}
         />
-        <button type="submit" style={{ width: '100%', padding: 12, background: '#1b6b3a', color: '#fff', border: 'none', borderRadius: 8 }}>
+        <button type="submit" style={{
+          width: '100%',
+          padding: '14px',
+          background: '#0f3d2e',
+          color: '#fff',
+          border: 'none',
+          borderRadius: 10,
+          fontSize: 16,
+          fontWeight: 600,
+        }}>
           Ingresar
         </button>
       </form>
