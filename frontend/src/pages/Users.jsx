@@ -34,18 +34,29 @@ export default function Users() {
 
   if (loading) return <p>Cargando...</p>
 
-  return (
-    <div>
-      <h1 className="page-title">Usuarios</h1>
+  const inputStyle = {
+    width: '100%',
+    maxWidth: 480,
+    padding: 10,
+    marginBottom: 8,
+    borderRadius: 8,
+    border: '1px solid #334155',
+    background: '#0f172a',
+    color: '#fff',
+  }
 
-      <form onSubmit={create} className="card" style={{ marginBottom: 24 }}>
+  return (
+    <div style={{ maxWidth: 640 }}>
+      <h1 style={{ fontSize: 26, fontWeight: 600, marginBottom: 16, color: '#34d399' }}>Usuarios</h1>
+
+      <form onSubmit={create} style={{ background: '#1e293b', padding: 20, borderRadius: 12, marginBottom: 24 }}>
         <h3 style={{ marginBottom: 12 }}>Nuevo usuario</h3>
-        <input name="username" placeholder="Usuario" value={form.username} onChange={onChange} required style={{ width: '100%', padding: 10, marginBottom: 8, borderRadius: 8, border: '1px solid #ddd' }} />
-        <input name="email" placeholder="Email" value={form.email} onChange={onChange} style={{ width: '100%', padding: 10, marginBottom: 8, borderRadius: 8, border: '1px solid #ddd' }} />
-        <input name="first_name" placeholder="Nombre" value={form.first_name} onChange={onChange} style={{ width: '100%', padding: 10, marginBottom: 8, borderRadius: 8, border: '1px solid #ddd' }} />
-        <input name="last_name" placeholder="Apellido" value={form.last_name} onChange={onChange} style={{ width: '100%', padding: 10, marginBottom: 8, borderRadius: 8, border: '1px solid #ddd' }} />
-        <input name="password" placeholder="Contraseña temporal" value={form.password} onChange={onChange} required style={{ width: '100%', padding: 10, marginBottom: 8, borderRadius: 8, border: '1px solid #ddd' }} />
-        <select name="role" value={form.role} onChange={onChange} style={{ width: '100%', padding: 10, marginBottom: 12, borderRadius: 8, border: '1px solid #ddd' }}>
+        <input name="username" placeholder="Usuario" value={form.username} onChange={onChange} required style={inputStyle} />
+        <input name="email" placeholder="Email" value={form.email} onChange={onChange} style={inputStyle} />
+        <input name="first_name" placeholder="Nombre" value={form.first_name} onChange={onChange} style={inputStyle} />
+        <input name="last_name" placeholder="Apellido" value={form.last_name} onChange={onChange} style={inputStyle} />
+        <input name="password" placeholder="Contraseña temporal" value={form.password} onChange={onChange} required style={inputStyle} />
+        <select name="role" value={form.role} onChange={onChange} style={inputStyle}>
           <option value="RESIDENT">Residente</option>
           <option value="OWNER">Propietario</option>
           <option value="TENANT">Inquilino</option>
@@ -59,9 +70,9 @@ export default function Users() {
 
       <div style={{ display: 'grid', gap: 12 }}>
         {users.map((u) => (
-          <div key={u.id} className="card">
+          <div key={u.id} style={{ background: '#1e293b', padding: 16, borderRadius: 12 }}>
             <strong>{u.username}</strong>
-            <p style={{ color: '#666', marginTop: 4 }}>{u.role} · {u.email}</p>
+            <p style={{ color: '#94a3b8', marginTop: 4 }}>{u.role} · {u.email}</p>
           </div>
         ))}
       </div>
