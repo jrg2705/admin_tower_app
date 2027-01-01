@@ -1,7 +1,22 @@
+import { useState, useEffect } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 
 export default function Layout() {
   const navigate = useNavigate()
+  const [dark, setDark] = useState(false)
+
+  useEffect(() => {
+    const saved = localStorage.getItem('theme') === 'dark'
+    setDark(saved)
+    document.documentElement.classList.toggle('dark', saved)
+  }, [])
+
+  const toggleTheme = () => {
+    const next = !dark
+    setDark(next)
+    document.documentElement.classList.toggle('dark', next)
+    localStorage.setItem('theme', next ? 'dark' : 'light')
+  }
 
   const logout = () => {
     localStorage.removeItem('access')
@@ -9,58 +24,82 @@ export default function Layout() {
     navigate('/login')
   }
 
-  const linkStyle = ({ isActive }) => ({
-    display: 'flex',
-    alignItems: 'center',
-    gap: 10,
-    padding: '12px 16px',
-    borderRadius: 10,
-    marginBottom: 4,
-    fontWeight: 500,
-    fontSize: 15,
-    background: isActive ? '#0f3d2e' : 'transparent',
-    color: isActive ? '#fff' : '#334155',
-    transition: 'all 0.15s',
-  })
-
   return (
-    <div style={{ display: 'flex', minHeight: '100vh' }}>
-      <aside style={{
-        width: 260,
-        background: '#ffffff',
-        padding: '24px 16px',
-        borderRight: '1px solid #e2e8f0',
-        display: 'flex',
-        flexDirection: 'column',
-      }}>
-        <div style={{ marginBottom: 32, paddingLeft: 8 }}>
-          <h2 style={{ color: '#0f3d2e', fontSize: 22, fontWeight: 700 }}>Admin Tower</h2>
-          <p style={{ color: '#64748b', fontSize: 13, marginTop: 2 }}>Panel Administrativo</p>
+    <div className="flex min-h-screen bg-gray-100 dark:bg-gray-900">
+      <aside className="w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 p-5 flex flex-col shadow-sm">
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold text-emerald-800 dark:text-emerald-400">Admin Tower</h2>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Panel Administrativo</p>
         </div>
 
-        <nav style={{ flex: 1 }}>
-          <NavLink to="/" end style={linkStyle}>Dashboard</NavLink>
-          <NavLink to="/estates" style={linkStyle}>Propiedades</NavLink>
-          <NavLink to="/documents" style={linkStyle}>Documentos</NavLink>
-          <NavLink to="/maintenance" style={linkStyle}>Mantenimiento</NavLink>
+        <nav className="flex-1 space-y-1">
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              `block px-4 py-3 rounded-lg font-medium transition ${
+                isActive
+                  ? 'bg-emerald-800 text-white dark:bg-emerald-600'
+                  : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700'
+              }`
+            }
+          >
+            Dashboard
+          </NavLink>
+          <NavLink
+            to="/estates"
+            className={({ isActive }) =>
+              `block px-4 py-3 rounded-lg font-medium transition ${
+                isActive
+                  ? 'bg-emerald-800 text-white dark:bg-emerald-600'
+                  : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700'
+              }`
+            }
+          >
+            Propiedades
+          </NavLink>
+          <NavLink
+            to="/documents"
+            className={({ isActive }) =>
+              `block px-4 py-3 rounded-lg font-medium transition ${
+                isActive
+                  ? 'bg-emerald-800 text-white dark:bg-emerald-600'
+                  : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700'
+              }`
+            }
+          >
+            Documentos
+          </NavLink>
+          <NavLink
+            to="/maintenance"
+            className={({ isActive }) =>
+              `block px-4 py-3 rounded-lg font-medium transition ${
+                isActive
+                  ? 'bg-emerald-800 text-white dark:bg-emerald-600'
+                  : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700'
+              }`
+            }
+          >
+            Mantenimiento
+          </NavLink>
         </nav>
 
         <button
+          onClick={toggleTheme}
+          className="mb-3 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
+        >
+          {dark ? '☀️ Modo claro' : '🌙 Modo oscuro'}
+        </button>
+
+        <button
           onClick={logout}
-          style={{
-            padding: '12px',
-            border: '1px solid #e2e8f0',
-            borderRadius: 10,
-            background: '#fff',
-            color: '#475569',
-            fontWeight: 500,
-          }}
+          className="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700"
         >
           Cerrar sesión
         </button>
       </aside>
 
-      <main style={{ flex: 1, padding: '32px 40px', background: '#f4f6f9' }}>
+      <main className="flex-1 p-8">
         <Outlet />
       </main>
     </div>
