@@ -5,6 +5,8 @@ import Dashboard from './pages/Dashboard'
 import Estates from './pages/Estates'
 import Documents from './pages/Documents'
 import Maintenance from './pages/Maintenance'
+import Users from './pages/Users'
+import Finance from './pages/Finance'
 
 function PrivateRoute({ children }) {
   const token = localStorage.getItem('access')
@@ -27,6 +29,8 @@ export default function App() {
         <Route path="estates" element={<Estates />} />
         <Route path="documents" element={<Documents />} />
         <Route path="maintenance" element={<Maintenance />} />
+        <Route path="users" element={<Users />} />
+        <Route path="finance" element={<Finance />} />
       </Route>
     </Routes>
   )
