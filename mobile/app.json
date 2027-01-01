@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Admin Tower",
+    "slug": "admin-tower",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#0f3d2e"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0f3d2e"
+      }
+    }
+  }
+}
