@@ -6,41 +6,34 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
 )
 
-# ViewSet Imports
 from accounts.views import UserProfileViewSet
-from estates.views import EstateViewSet, ApartmentViewSet
+from estates.views import EstateViewSet, ApartmentViewSet, DocumentViewSet
 from billing.views import LeaseViewSet, LeaseDocumentViewSet, InvoiceViewSet, PaymentViewSet
-from maintenance.views import MaintenanceRequestViewSet
+from maintenance.views import MaintenanceRequestViewSet, MaintenanceWorkViewSet
 from comms.views import AnnouncementViewSet, MessageViewSet
 from bookings.views import AmenityViewSet, BookingViewSet
 
-# DRF Router setup
 router = routers.DefaultRouter()
 
-# Accounts & Estates
 router.register(r'users', UserProfileViewSet)
 router.register(r'estates', EstateViewSet)
 router.register(r'apartments', ApartmentViewSet)
+router.register(r'documents', DocumentViewSet)
 
-# Billing
 router.register(r'leases', LeaseViewSet)
 router.register(r'lease-documents', LeaseDocumentViewSet)
 router.register(r'invoices', InvoiceViewSet)
 router.register(r'payments', PaymentViewSet)
 
-# Maintenance
 router.register(r'maintenance-requests', MaintenanceRequestViewSet)
+router.register(r'maintenance-works', MaintenanceWorkViewSet)
 
-# Comms
 router.register(r'announcements', AnnouncementViewSet)
 router.register(r'messages', MessageViewSet)
 
-# Bookings
 router.register(r'amenities', AmenityViewSet)
 router.register(r'bookings', BookingViewSet)
 
-
-# URL Patterns
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
