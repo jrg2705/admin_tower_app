@@ -61,3 +61,29 @@ class Apartment(models.Model):
 
     def __str__(self):
         return f'{self.estate.name} - {self.number}'
+
+
+class Document(models.Model):
+    """
+    Documentos del condominio (actas, reglamentos, informes, etc.).
+    """
+    estate = models.ForeignKey(
+        Estate,
+        on_delete=models.CASCADE,
+        related_name='documents',
+        verbose_name='Edificio'
+    )
+    title = models.CharField(max_length=255, verbose_name='Título')
+    file = models.FileField(upload_to='estates/documents/', verbose_name='Archivo')
+    uploaded_at = models.DateTimeField(auto_now_add=True, verbose_name='Fecha de subida')
+    uploaded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='uploaded_documents',
+        verbose_name='Subido por'
+    )
+
+    def __str__(self):
+        return self.title
