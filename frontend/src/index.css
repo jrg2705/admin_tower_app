@@ -5,9 +5,9 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  background: #f5f6f8;
-  color: #1a1a1a;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #f4f6f9;
+  color: #1e293b;
 }
 
 a {
@@ -18,4 +18,18 @@ a {
 button {
   cursor: pointer;
   font-family: inherit;
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: #0f3d2e;
+  margin-bottom: 20px;
 }
